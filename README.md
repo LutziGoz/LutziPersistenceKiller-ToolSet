@@ -94,26 +94,6 @@ Windows-focused, offline-friendly, strict static checks first. Optional VT/AI on
 - Suspect a **stubborn persistence** returning after cleanup.
 - Need a **static, explainable** triage (no secret black magic).
 - Preparing for **firmware-level checks** (Intel ME / SPI flash) if software-level is clean but persistence returns.
-## 🚨 Post-NemesIIS Triage (December 2026)
-
-Following active, in-the-wild exploitation of **CVE-2026-142748
-(NemesIIS)** and **CVE-2026-105519** against IIS / ASP.NET servers,
-LPK can be used for post-compromise persistence hunting on affected
-Windows hosts:
-
-- COM object hijacking on orphaned / suspicious CLSIDs
-- Active Setup persistence entries
-- Winsock LSP abuse
-- Registry / SID / ACL anomalies left by web shell operators
-- Startup folder & RUN key persistence used by follow-up infostealers
-
-**Recommended workflow:** run from a clean boot environment
-(e.g. USB-WindowsOS via LVC) or against an offline hive dump for
-tamper-free results, before any rebuild decision.
-
-If ASP.NET machine keys were stolen from a compromised server,
-assume persistence survives patching — rotate keys, triage with LPK,
-and rebuild if findings go beyond discovery.
 
 > **Heads up (future docs):** if persistence keeps coming back, check Intel ME and consider SPI flash reprogramming with a clean BIOS image. A simple Video guide + SPI walk-through look at folloing Videos.
 ## "When Hardware Making Love With Software"
